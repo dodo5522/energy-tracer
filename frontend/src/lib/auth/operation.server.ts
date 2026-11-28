@@ -1,6 +1,7 @@
 import { betterAuth } from 'better-auth';
 import { Pool } from 'pg';
 import { tanstackStartCookies } from 'better-auth/tanstack-start';
+import { env } from '#/env';
 
 /**
  * アプリケーションの通常実行時に、サーバー側で使用する Better Auth の認証インスタンス。
@@ -15,6 +16,8 @@ import { tanstackStartCookies } from 'better-auth/tanstack-start';
  * @see https://better-auth.com/docs/integrations/tanstack
  */
 export const auth = betterAuth({
+  baseURL: env.AUTH_URL_BASE,
+  secret: env.AUTH_SECRET,
   database: new Pool({
     host: process.env?.DB_HOST,
     port: parseInt(process.env?.DB_PORT ?? '5432', 10),

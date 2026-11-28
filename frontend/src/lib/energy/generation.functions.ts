@@ -1,6 +1,7 @@
 import type { Label } from './types';
 import { createServerFn } from '@tanstack/react-start'
 import { authMiddleware } from '../auth/middlewares';
+import { env } from '#/env';
 
 /**
  * 認証済みのリクエストに対し、Rust API から登録済みの発電ラベル一覧を取得する。
@@ -17,12 +18,11 @@ export const getLabels = createServerFn({ method: 'GET' })
   ])
   .handler(
     async ({ context }) => {
+      const endpoint_labels = `${env.ENERGY_URL_BASE}/generation/labels`;
       const session = context.session;
       console.debug(`${session.user.email}'s session.`);
 
-      const res = await fetch('http://backend:8000/generation/labels', {
-        method: 'GET',
-      });
+      const res = await fetch(endpoint_labels, {method: 'GET'});
       if (!res.ok) {
         throw new Error('Failed to fetch labels');
       }
