@@ -10,7 +10,7 @@ import {useQuery} from '@tanstack/react-query';
 import {Navigate} from '@tanstack/react-router';
 import {RefreshCw} from 'lucide-react';
 import {AlertSession, IconButton, Loading} from '#/components/atoms';
-import {getLabels} from '#/lib/energy/generation.functions';
+import {getLabels} from '#/lib/energy/generation';
 import {authClient} from '#/lib/auth/client';
 import type { LoginSearch } from '#/types';
 

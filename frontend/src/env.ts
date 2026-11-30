@@ -2,16 +2,20 @@ import { createEnv } from '@t3-oss/env-core';
 import { z } from 'zod';
 
 export const env = createEnv({
-  server: {
-    SERVER_URL: z.string().url().optional(),
-  },
-
   /**
    * The prefix that client-side variables must have. This is enforced both at
    * a type-level and at runtime.
    */
   clientPrefix: 'VITE_',
 
+  /**
+   * The validation rule of environment variables for server/client.
+   */
+  server: {
+    ENERGY_URL_BASE: z.string().url().optional(),
+    AUTH_URL_BASE: z.string().url(),
+    AUTH_SECRET: z.string(),
+  },
   client: {
     VITE_APP_TITLE: z.string().min(1).optional(),
   },
@@ -20,7 +24,12 @@ export const env = createEnv({
    * What object holds the environment variables at runtime. This is usually
    * `process.env` or `import.meta.env`.
    */
-  runtimeEnv: import.meta.env,
+  runtimeEnv: {
+    ENERGY_URL_BASE: process.env.ENERGY_URL_BASE,
+    AUTH_URL_BASE: process.env.AUTH_URL_BASE,
+    AUTH_SECRET: process.env.AUTH_SECRET,
+    VITE_APP_TITLE: import.meta.env?.VITE_APP_TITLE,
+  },
 
   /**
    * By default, this library will feed the environment variables directly to
