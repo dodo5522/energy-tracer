@@ -19,32 +19,21 @@ interface ConfigurationProps {
 }
 
 const Configuration = ({search}: ConfigurationProps) => {
-  const {
-    data: session,
-    isPending: isPendingSession,
-    isRefetching,
-    error: errorSession,
-    refetch: refetchSession,
-  } = authClient.useSession();
-  const {
-    data: labels = [],
-    isFetching,
-    isPending: isPendingLabels,
-    refetch: refetchLabels,
-    error: errorLabels,
-  } = useQuery({
+  const session = authClient.useSession();
+  const user = session.data?.user;
+  const labelData = useQuery({
     queryKey: ['labels'],
     queryFn: getLabels,
-    enabled: !isPendingSession && !!session?.user,
+    enabled: !session.isPending && !!user,
   });
-  const isRefreshing = isFetching || isRefetching;
+  const isRefreshing = labelData.isFetching || session.isRefetching;
 
-  if (isPendingSession) {
+  if (session.isPending) {
     return <Loading/>;
-  } else if (!errorSession) {
-    if (!session?.user) {
+  } else if (!session.error) {
+    if (!user) {
       return <Navigate to="/login" search={search} replace/>;
-    } else if (isPendingLabels) {
+    } else if (labelData.isPending) {
       return <Loading/>;
     }
   }
@@ -95,10 +84,10 @@ const Configuration = ({search}: ConfigurationProps) => {
             aria-label={isRefreshing ? '更新中' : '再取得'}
             aria-busy={isRefreshing}
             onClick={async () => {
-              if (errorSession) {
-                await refetchSession();
+              if (session.error) {
+                await session.refetch();
               } else {
-                void refetchLabels();
+                void labelData.refetch();
               }
             }}
             // refer to: https://mui.com/material-ui/customization/how-to-customize/#state-classes
@@ -112,11 +101,11 @@ const Configuration = ({search}: ConfigurationProps) => {
           </IconButton>
         </Stack>
 
-        <AlertSession hasSessionError={!!errorSession} anotherError={errorLabels?.message} />
+        <AlertSession hasSessionError={!!session.error} anotherError={labelData.error?.message} />
 
-        {!errorSession && !errorLabels
+        {!session.error && !labelData.error
           ? <List sx={{ p: 0 }}>
-            {labels.map((label) => (
+            {labelData.data?.map((label) => (
               <ListItem
                 key={label.label}
                 sx={{

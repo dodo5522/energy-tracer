@@ -10,17 +10,13 @@ interface LogInProps {
 }
 
 const LogIn = ({redirectTo}: LogInProps) => {
-  const {
-    data: session,
-    error,
-    isPending,
-    refetch,
-  } = authClient.useSession();
+  const session = authClient.useSession();
+  const user = session.data?.user;
   const [isSignUp, setIsSignUp] = useState(false);
 
-  if (isPending) {
+  if (session.isPending) {
     return <Loading/>;
-  } else if (session?.user) {
+  } else if (user) {
     return <Navigate to={redirectTo} replace/>;
   }
 
@@ -29,13 +25,13 @@ const LogIn = ({redirectTo}: LogInProps) => {
       {isSignUp
         ? <CardSignUp
           onClickIntoSignIn={() => setIsSignUp(false)}
-          onRetrySession={() => refetch()}
-          hasSessionError={ !!error }
+          onRetrySession={() => session.refetch()}
+          hasSessionError={ !!session.error }
         />
         : <CardSignIn
           onClickIntoSignUp={() => setIsSignUp(true)}
-          onRetrySession={() => refetch()}
-          hasSessionError={ !!error }
+          onRetrySession={() => session.refetch()}
+          hasSessionError={ !!session.error }
         />
       }
     </Box>

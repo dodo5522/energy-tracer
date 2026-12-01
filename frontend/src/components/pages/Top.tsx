@@ -1,14 +1,7 @@
-import {
-  Avatar,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Stack,
-  Typography,
-} from '@mui/material';
+import {Box} from '@mui/material';
 import {Navigate} from '@tanstack/react-router';
 import {Loading} from '#/components/atoms';
+import {CardSessionError, CardSignedIn} from '#/components/molecules';
 import {authClient} from '#/lib/auth/client';
 import type {LoginSearch} from '#/types';
 
@@ -17,62 +10,31 @@ interface TopProps {
 }
 
 const Top = ({search}: TopProps) => {
-  const {data: session, isPending} = authClient.useSession();
+  const session = authClient.useSession();
+  const user = session.data?.user;
 
-  if (isPending) {
+  if (session.isPending) {
     return <Loading/>;
-  }
-  if (!session?.user) {
-    return <Navigate to="/login" search={search} replace/>;
+  } else if (!session.error) {
+    if (!user) {
+      return <Navigate to="/login" search={search} replace/>;
+    }
   }
 
   return (
-    <Box sx={{display: 'flex', justifyContent: 'center', px: 2, py: 10}}>
-      <Card sx={{width: '100%', maxWidth: 420}}>
-        <CardContent>
-          <Stack spacing={3}>
-            <Box>
-              <Typography variant="h6" fontWeight={600}>
-                Welcome back
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                You're signed in as {session.user.email}
-              </Typography>
-            </Box>
-
-            <Stack direction="row" spacing={1.5} alignItems="center">
-              {session.user.image ? (
-                <Avatar
-                  src={session.user.image}
-                  alt={session.user.name || 'User'}
-                  sx={{width: 40, height: 40}}
-                />
-              ) : (
-                <Avatar sx={{width: 40, height: 40}}>
-                  {(session.user.name?.charAt(0) || 'U').toUpperCase()}
-                </Avatar>
-              )}
-              <Box sx={{minWidth: 0}}>
-                <Typography variant="body2" fontWeight={600} noWrap>
-                  {session.user.name}
-                </Typography>
-                <Typography variant="caption" color="text.secondary" noWrap>
-                  {session.user.email}
-                </Typography>
-              </Box>
-            </Stack>
-
-            <Button
-              variant="outlined"
-              onClick={() => {
-                void authClient.signOut();
-              }}
-            >
-              Sign out
-            </Button>
-          </Stack>
-        </CardContent>
-      </Card>
+    <Box sx={{ display: 'flex', justifyContent: 'center', px: 2, py: 10 }}>
+      {session.error ?
+        <CardSessionError
+          hasSessionError={!!session.error}
+          isRefetching={session.isRefetching}
+          onClickRefetch={session.refetch}
+        /> : (
+          user ?
+          <CardSignedIn
+            user={user}
+            />
+          : null
+        )}
     </Box>
   );
 };
