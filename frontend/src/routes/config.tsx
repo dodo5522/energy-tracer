@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { Configuration } from '#/components/pages';
+import { Configuration, RouteError } from '#/components/pages';
 import { getSession } from '#/lib/auth/functions';
 
 export const Route = createFileRoute('/config')({
@@ -15,4 +15,5 @@ export const Route = createFileRoute('/config')({
     }
   },
   component: () => <Configuration search={{redirect: Route.fullPath}}/>,
+  errorComponent: () => <RouteError />,
 });
