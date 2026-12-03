@@ -1,82 +1,86 @@
-import {
-  Avatar,
-  Box,
-  Button,
-  Skeleton,
-  Stack,
-  Typography,
-} from '@mui/material';
-import {Link, useNavigate} from '@tanstack/react-router';
-import {authClient} from '#/lib/auth/client';
+import { useState } from 'react';
+import { Button, Stack } from '@mui/material';
+import { Error as IconError } from '@mui/icons-material';
+import { useNavigate } from '@tanstack/react-router';
+import { authClient } from '#/lib/auth/client';
+import { Avatar } from '#/components/atoms';
 
-const BetterAuthHeader = () => {
+interface HeaderUserState {
+  isSigningOut?: boolean;
+  error?: string;
+}
+
+const HeaderUser = () => {
+  const [state, setState] = useState<HeaderUserState>({});
   const navigate = useNavigate();
-  const {data: session, isPending} = authClient.useSession();
+  const session = authClient.useSession();
+  const user = session.data?.user;
+  const hasError = session.error || state.error;
+  const buttonLabel = user ? (
+    hasError ? 'Retry sign out' : 'Sign out'
+  ) : (
+    hasError ? 'Retry sign in' : 'Sign in'
+  );
 
-  if (isPending) {
-    return (
-      <Skeleton
-        variant="rounded"
-        width={120}
-        height={36}
-        sx={{bgcolor: 'grey.700'}}
+  const handleSignInOut = async () => {
+    try {
+      setState({isSigningOut: true});
+
+      if (user) {
+        const { data } = await authClient.signOut();
+        if (!data?.success) {
+          setState({error: 'ログアウト処理に失敗しました。'});
+          return;
+        }
+      }
+      await navigate({ to: '/login' });
+    } catch (_) {
+      setState({error: 'ログアウト処理に失敗しました。'});
+    } finally {
+      setState(prev => ({...prev, isSigningOut: false}));
+    }
+  };
+
+  return (
+    <Stack
+      direction="row"
+      spacing={1}
+      sx={{
+        justifyContent: "space-between",
+        alignItems: "center",
+      }}
+    >
+      <Avatar
+        isPending={session.isPending}
+        image={user?.image}
+        name={user?.name}
       />
-    );
-  } else if (session?.user) {
-    return (
-      <Stack direction="row" spacing={1} alignItems="center">
-        {session.user.image ? (
-          <Avatar
-            src={session.user.image}
-            alt={session.user.name || 'User'}
-            sx={{width: 32, height: 32}}
-          />
-        ) : (
-          <Avatar sx={{width: 32, height: 32}}>
-            <Typography variant="caption" fontWeight={600}>
-              {session.user.name?.charAt(0).toUpperCase() || 'U'}
-            </Typography>
-          </Avatar>
-        )}
-        <Button
-          variant="outlined"
-          size="small"
-          onClick={() => {
-            void authClient.signOut().then(() => {
-              void navigate({to: '/login'});
-            });
-          }}
+      {session.isPending ||
+        <Stack
+          direction='row'
+          spacing={1}
           sx={{
-            minHeight: 36,
-            color: 'common.white',
-            borderColor: 'grey.600',
-            '&:hover': {borderColor: 'grey.500', bgcolor: 'grey.800'},
+            alignItems: "center",
           }}
         >
-          Sign out
-        </Button>
-      </Stack>
-    );
-  } else {
-    return (
-      <Box>
-        <Link to="/login" search={{redirect: '/'}}>
+          {hasError && <IconError color='error' />}
           <Button
+            disabled={session.isPending || state.isSigningOut}
             variant="outlined"
             size="small"
+            onClick={handleSignInOut}
             sx={{
-              minHeight: 36,
               color: 'common.white',
               borderColor: 'grey.600',
-              '&:hover': {borderColor: 'grey.500', bgcolor: 'grey.800'},
+              '&:hover': { borderColor: 'grey.500', bgcolor: 'grey.800' },
             }}
           >
-            Sign in
+            {buttonLabel}
           </Button>
-        </Link>
-      </Box>
-    );
-  }
+        </Stack>
+      }
+    </Stack>
+  );
 };
 
-export default BetterAuthHeader;
+export default HeaderUser;
