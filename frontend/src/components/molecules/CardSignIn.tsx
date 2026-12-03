@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import {type SubmitEvent, useState} from 'react';
 import {authClient} from '#/lib/auth/client';
-import { AlertSession } from '../atoms';
+import {AlertError} from '../atoms';
 
 interface CardSignInProps {
   onClickIntoSignUp: () => void;
@@ -94,7 +94,7 @@ const CardSignIn = (props: CardSignInProps) => {
                 slotProps={{htmlInput: {minLength: 8}}}
               />
 
-              <AlertSession hasSessionError={props.hasSessionError} anotherError={state.error} />
+              <AlertError hasSessionError={props.hasSessionError} anotherError={state.error} />
 
               <Button
                 type="submit"

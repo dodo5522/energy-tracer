@@ -1,11 +1,11 @@
 import { Alert, Stack } from '@mui/material';
 
-interface AlertSessionProps {
-  hasSessionError: boolean;
+interface AlertErrorProps {
+  hasSessionError?: boolean;
   anotherError?: string;
 }
 
-const AlertSession = (props: AlertSessionProps) => {
+const AlertError = (props: AlertErrorProps) => {
   if (!props.hasSessionError && !props.anotherError) {
     return null;
   }
@@ -16,4 +16,4 @@ const AlertSession = (props: AlertSessionProps) => {
   </Stack>;
 };
 
-export default AlertSession;
+export default AlertError;

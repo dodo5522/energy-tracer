@@ -9,7 +9,7 @@ import {
 import {useQuery} from '@tanstack/react-query';
 import {Navigate} from '@tanstack/react-router';
 import {RefreshCw} from 'lucide-react';
-import {AlertSession, IconButton, Loading} from '#/components/atoms';
+import {AlertError, IconButton, Loading} from '#/components/atoms';
 import {getLabels} from '#/lib/energy/generation';
 import {authClient} from '#/lib/auth/client';
 import type { LoginSearch } from '#/types';
@@ -101,7 +101,7 @@ const Configuration = ({search}: ConfigurationProps) => {
           </IconButton>
         </Stack>
 
-        <AlertSession hasSessionError={!!session.error} anotherError={labelData.error?.message} />
+        <AlertError hasSessionError={!!session.error} anotherError={labelData.error?.message} />
 
         {!session.error && !labelData.error
           ? <List sx={{ p: 0 }}>

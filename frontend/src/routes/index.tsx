@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { Top } from '#/components/pages';
+import { RouteError, Top } from '#/components/pages';
 import { getSession } from '#/lib/auth/functions';
 
 export const Route = createFileRoute('/')({
@@ -14,5 +14,6 @@ export const Route = createFileRoute('/')({
       });
     }
   },
-  component: () => <Top search={{redirect: Route.fullPath}}/>,
+  component: () => <Top search={{ redirect: Route.fullPath }} />,
+  errorComponent: () => <RouteError />,
 });
