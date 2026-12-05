@@ -1,2 +1,2 @@
-export { getLabels } from './functions';
-export type { Labels } from './types';
+export { getLabels } from "./functions";
+export type { Labels } from "./types";

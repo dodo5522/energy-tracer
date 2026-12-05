@@ -1,10 +1,10 @@
-import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
-import type {ReactNode} from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
 let context:
   | {
-  queryClient: QueryClient;
-}
+      queryClient: QueryClient;
+    }
   | undefined;
 
 const getContext = () => {
@@ -21,13 +21,13 @@ const getContext = () => {
   return context;
 };
 
-const TanStackQueryProvider = ({children}: { children: ReactNode }) => {
-  const {queryClient} = getContext();
+const TanStackQueryProvider = ({ children }: { children: ReactNode }) => {
+  const { queryClient } = getContext();
 
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 };
 
-export {getContext};
+export { getContext };
 export default TanStackQueryProvider;

@@ -8,11 +8,11 @@ import {
   ListItemIcon,
   ListItemText,
   Typography,
-} from '@mui/material';
-import { useNavigate } from '@tanstack/react-router';
-import { ChartLine, Settings, X } from 'lucide-react';
-import { authClient } from '#/lib/auth/client';
-import { HeaderUser } from '#/components/molecules';
+} from "@mui/material";
+import { useNavigate } from "@tanstack/react-router";
+import { ChartLine, Settings, X } from "lucide-react";
+import { authClient } from "#/lib/auth/client";
+import { HeaderUser } from "#/components/molecules";
 
 interface DrawerProps {
   isOpened: boolean;
@@ -21,7 +21,7 @@ interface DrawerProps {
 
 const Drawer = (props: DrawerProps) => {
   const navigate = useNavigate();
-  const {data: session, isPending} = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
 
   if (!session?.user || isPending) {
     return null;
@@ -29,7 +29,7 @@ const Drawer = (props: DrawerProps) => {
 
   const handleNavigate = (to: string) => {
     props.onClickToClose();
-    void navigate({to});
+    void navigate({ to });
   };
 
   return (
@@ -41,10 +41,10 @@ const Drawer = (props: DrawerProps) => {
         paper: {
           sx: {
             width: 250,
-            bgcolor: 'grey.900',
-            color: 'common.white',
-            display: 'flex',
-            flexDirection: 'column',
+            bgcolor: "grey.900",
+            color: "common.white",
+            display: "flex",
+            flexDirection: "column",
           },
         },
       }}
@@ -53,51 +53,51 @@ const Drawer = (props: DrawerProps) => {
         sx={{
           px: 2,
           py: 1.5,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
           borderBottom: 1,
-          borderColor: 'grey.700',
+          borderColor: "grey.700",
         }}
       >
-        <Typography variant="h6" component="h2" sx={{fontWeight: 700}}>
+        <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>
           Menu
         </Typography>
         <IconButton
           size="large"
           onClick={() => props.onClickToClose()}
           aria-label="Close menu"
-          sx={{color: 'inherit'}}
+          sx={{ color: "inherit" }}
         >
-          <X size={24}/>
+          <X size={24} />
         </IconButton>
       </Box>
 
-      <List sx={{px: 1, py: 1}}>
+      <List sx={{ px: 1, py: 1 }}>
         <ListItemButton
-          onClick={() => handleNavigate('/')}
-          sx={{borderRadius: 1, mb: 0.5}}
+          onClick={() => handleNavigate("/")}
+          sx={{ borderRadius: 1, mb: 0.5 }}
         >
-          <ListItemIcon sx={{color: 'inherit', minWidth: 36}}>
-            <ChartLine size={20}/>
+          <ListItemIcon sx={{ color: "inherit", minWidth: 36 }}>
+            <ChartLine size={20} />
           </ListItemIcon>
-          <ListItemText primary="Home"/>
+          <ListItemText primary="Home" />
         </ListItemButton>
 
         <ListItemButton
-          onClick={() => handleNavigate('/config')}
-          sx={{borderRadius: 1, mb: 0.5}}
+          onClick={() => handleNavigate("/config")}
+          sx={{ borderRadius: 1, mb: 0.5 }}
         >
-          <ListItemIcon sx={{color: 'inherit', minWidth: 36}}>
-            <Settings size={20}/>
+          <ListItemIcon sx={{ color: "inherit", minWidth: 36 }}>
+            <Settings size={20} />
           </ListItemIcon>
-          <ListItemText primary="Configuration"/>
+          <ListItemText primary="Configuration" />
         </ListItemButton>
       </List>
 
-      <Divider sx={{borderColor: 'grey.700', mt: 'auto'}}/>
-      <Box sx={{p: 2}}>
-        <HeaderUser/>
+      <Divider sx={{ borderColor: "grey.700", mt: "auto" }} />
+      <Box sx={{ p: 2 }}>
+        <HeaderUser />
       </Box>
     </MuiDrawer>
   );

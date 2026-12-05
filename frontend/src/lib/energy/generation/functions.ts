@@ -1,7 +1,7 @@
-import { createServerFn } from '@tanstack/react-start'
-import { authMiddleware } from '#/lib/auth/middlewares';
-import { get } from './api-client.server';
-import { type Labels, labelsSchema } from './types';
+import { createServerFn } from "@tanstack/react-start";
+import { authMiddleware } from "#/lib/auth/middlewares";
+import { get } from "./api-client.server";
+import { type Labels, labelsSchema } from "./types";
 
 /**
  * 認証済みのリクエストに対し、Rust API から登録済みの発電ラベル一覧を取得する。
@@ -14,15 +14,11 @@ import { type Labels, labelsSchema } from './types';
  * @throws 未ログインまたはセッション失効時、接続設定の不備、タイムアウト、通信・HTTP エラー、
  * JSON の解析失敗、またはレスポンスがラベル一覧のスキーマに一致しない場合。
  */
-export const getLabels = createServerFn({ method: 'GET' })
-  .middleware([
-    authMiddleware,
-  ])
-  .handler(
-    async ({ context }) => {
-      const session = context.session;
-      console.debug(`${session.user.email}'s session.`);
+export const getLabels = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const session = context.session;
+    console.debug(`${session.user.email}'s session.`);
 
-      return labelsSchema.parse(await get<Labels>('/generation/labels'));
-    }
-  );
+    return labelsSchema.parse(await get<Labels>("/generation/labels"));
+  });

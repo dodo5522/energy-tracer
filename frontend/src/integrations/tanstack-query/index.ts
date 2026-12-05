@@ -1,2 +1,2 @@
-export {default as TanStackQueryDevtools} from './devtools';
-export {default as TanStackQueryProvider} from './root-provider';
+export { default as TanStackQueryDevtools } from "./devtools";
+export { default as TanStackQueryProvider } from "./root-provider";

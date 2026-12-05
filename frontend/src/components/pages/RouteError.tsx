@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Box } from '@mui/material';
-import { useRouter } from '@tanstack/react-router';
-import { CardError } from '#/components/molecules';
+import { useState } from "react";
+import { Box } from "@mui/material";
+import { useRouter } from "@tanstack/react-router";
+import { CardError } from "#/components/molecules";
 
 const RouteError = () => {
   const router = useRouter();
@@ -17,15 +17,15 @@ const RouteError = () => {
   };
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', px: 2, py: 10 }}>
+    <Box sx={{ display: "flex", justifyContent: "center", px: 2, py: 10 }}>
       <CardError
-        title='Loading error'
-        labelButton='Retry'
+        title="Loading error"
+        labelButton="Retry"
         isRefetching={isRetrying}
         onClickRefetch={handleRetry}
-        propsAlert={
-          {anotherError: 'ページを読み込めませんでした。再試行してください。'}
-        }
+        propsAlert={{
+          anotherError: "ページを読み込めませんでした。再試行してください。",
+        }}
       />
     </Box>
   );

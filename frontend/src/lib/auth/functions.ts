@@ -1,6 +1,6 @@
-import { createServerFn } from '@tanstack/react-start';
-import { getRequestHeaders } from '@tanstack/react-start/server';
-import { auth } from './operation.server'
+import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeaders } from "@tanstack/react-start/server";
+import { auth } from "./operation.server";
 
 /**
  * リクエストの Cookie をサーバー側で検証し、有効なセッションを取得する。
@@ -11,8 +11,8 @@ import { auth } from './operation.server'
  *
  * @returns 有効なセッションとユーザー情報。未ログインまたはセッション失効時は null。
  */
-export const getSession = createServerFn({ method: 'GET' }).handler(
+export const getSession = createServerFn({ method: "GET" }).handler(
   async () => {
     return auth.api.getSession({ headers: getRequestHeaders() });
-  }
+  },
 );
