@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Stack } from "@mui/material";
+import { Button, IconButton, Stack, Tooltip } from "@mui/material";
 import { Error as IconError } from "@mui/icons-material";
 import { useNavigate } from "@tanstack/react-router";
 import { authClient } from "#/lib/auth/client";
@@ -17,12 +17,10 @@ const HeaderUser = () => {
   const user = session.data?.user;
   const hasError = session.error || state.error;
   const buttonLabel = user
-    ? hasError
+    ? state.error
       ? "Retry sign out"
       : "Sign out"
-    : hasError
-      ? "Retry sign in"
-      : "Sign in";
+    : "Sign in";
 
   const handleSignInOut = async () => {
     try {
@@ -65,7 +63,18 @@ const HeaderUser = () => {
             alignItems: "center",
           }}
         >
-          {hasError && <IconError color="error" />}
+          {hasError && (
+            <Tooltip
+              title={state.error ?? "セッション情報を取得できませんでした"}
+              placement="top"
+              arrow
+              describeChild
+            >
+              <IconButton size="small" aria-label="エラー詳細">
+                <IconError color="error" />
+              </IconButton>
+            </Tooltip>
+          )}
           <Button
             disabled={session.isPending || state.isSigningOut}
             variant="outlined"
