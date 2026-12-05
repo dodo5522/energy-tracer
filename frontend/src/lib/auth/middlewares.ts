@@ -1,6 +1,6 @@
-import { createMiddleware } from '@tanstack/react-start';
-import { getRequestHeaders } from '@tanstack/react-start/server';
-import { auth } from './operation.server';
+import { createMiddleware } from "@tanstack/react-start";
+import { getRequestHeaders } from "@tanstack/react-start/server";
+import { auth } from "./operation.server";
 
 /**
  * ログイン必須のサーバー関数に適用する認証 middleware。
@@ -11,17 +11,16 @@ import { auth } from './operation.server';
  *
  * @throws 未ログインまたはセッション失効時に Error('Unauthorized')。
  */
-export const authMiddleware = createMiddleware({ type: 'function' })
-  .server(
-    async ({ next }) => {
-      const session = await auth.api.getSession({
-        headers: getRequestHeaders(),
-      });
-      if (!session) {
-        throw new Error('Unauthorized');
-      }
-      return next({
-        context: { session },
-      });
+export const authMiddleware = createMiddleware({ type: "function" }).server(
+  async ({ next }) => {
+    const session = await auth.api.getSession({
+      headers: getRequestHeaders(),
+    });
+    if (!session) {
+      throw new Error("Unauthorized");
     }
-  );
+    return next({
+      context: { session },
+    });
+  },
+);

@@ -5,19 +5,19 @@ import {
   CardContent,
   Stack,
   Typography,
-} from '@mui/material';
+} from "@mui/material";
 
 interface CardSignedInProps {
   user: {
-    name: string,
-    email: string,
-    image?: string | null,
-  },
+    name: string;
+    email: string;
+    image?: string | null;
+  };
 }
 
 const CardSignedIn = (props: CardSignedInProps) => {
   return (
-    <Card sx={{width: '100%', maxWidth: 420}}>
+    <Card sx={{ width: "100%", maxWidth: 420 }}>
       <CardContent>
         <Stack spacing={3}>
           <Box>
@@ -33,15 +33,15 @@ const CardSignedIn = (props: CardSignedInProps) => {
             {props.user.image ? (
               <Avatar
                 src={props.user.image}
-                alt={props.user.name || 'User'}
-                sx={{width: 40, height: 40}}
+                alt={props.user.name || "User"}
+                sx={{ width: 40, height: 40 }}
               />
             ) : (
-              <Avatar sx={{width: 40, height: 40}}>
-                {(props.user.name?.charAt(0) || 'U').toUpperCase()}
+              <Avatar sx={{ width: 40, height: 40 }}>
+                {(props.user.name?.charAt(0) || "U").toUpperCase()}
               </Avatar>
             )}
-            <Box sx={{minWidth: 0}}>
+            <Box sx={{ minWidth: 0 }}>
               <Typography variant="body2" fontWeight={600} noWrap>
                 {props.user.name}
               </Typography>

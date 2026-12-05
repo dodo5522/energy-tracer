@@ -1,6 +1,6 @@
-import { betterAuth } from 'better-auth';
-import { Pool } from 'pg';
-import { env } from '#/env';
+import { betterAuth } from "better-auth";
+import { Pool } from "pg";
+import { env } from "#/env";
 
 /**
  * Better Auth CLI が認証テーブルのマイグレーションに使用する認証インスタンス。
@@ -17,7 +17,7 @@ export const auth = betterAuth({
   secret: env.AUTH_SECRET,
   database: new Pool({
     host: process.env?.DB_HOST,
-    port: parseInt(process.env?.DB_PORT ?? '5432', 10),
+    port: parseInt(process.env?.DB_PORT ?? "5432", 10),
     database: process.env?.DB_NAME,
     user: process.env?.DB_MIGRATOR_NAME,
     password: process.env?.DB_MIGRATOR_PASSWORD,

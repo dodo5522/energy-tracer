@@ -7,10 +7,10 @@ import {
   Stack,
   TextField,
   Typography,
-} from '@mui/material';
-import {type SubmitEvent, useState} from 'react';
-import { authClient } from '#/lib/auth/client';
-import { AlertError } from '../atoms';
+} from "@mui/material";
+import { type SubmitEvent, useState } from "react";
+import { authClient } from "#/lib/auth/client";
+import { AlertError } from "../atoms";
 
 interface CardSignUpProps {
   onClickIntoSignIn: () => void;
@@ -19,19 +19,19 @@ interface CardSignUpProps {
 }
 
 interface CardSignUpState {
-  error?: string
+  error?: string;
   loading?: boolean;
 }
 
-const CardSignUp = (props: CardSignUpProps ) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
+const CardSignUp = (props: CardSignUpProps) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
   const [state, setState] = useState<CardSignUpState>({});
 
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
-    setState({loading: true});
+    setState({ loading: true });
 
     try {
       if (props.hasSessionError) {
@@ -45,27 +45,27 @@ const CardSignUp = (props: CardSignUpProps ) => {
         name,
       });
       if (result.error) {
-        setState({ error: result.error.message || 'Sign up failed' });
+        setState({ error: result.error.message || "Sign up failed" });
         return;
       }
 
       setState({});
     } catch (_) {
-      setState({ error: 'An unexpected error occurred' });
+      setState({ error: "An unexpected error occurred" });
     } finally {
-      setState((prev) => ({...prev, loading: false}));
+      setState((prev) => ({ ...prev, loading: false }));
     }
   };
 
   return (
-    <Card sx={{width: '100%', maxWidth: 420}}>
+    <Card sx={{ width: "100%", maxWidth: 420 }}>
       <CardContent>
         <Stack spacing={2.5}>
           <Box>
             <Typography variant="h6" fontWeight={600}>
               Create an account
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{mt: 1}}>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
               Enter your information to create an account
             </Typography>
           </Box>
@@ -103,10 +103,13 @@ const CardSignUp = (props: CardSignUpProps ) => {
                 required
                 fullWidth
                 size="small"
-                slotProps={{htmlInput: {minLength: 8}}}
+                slotProps={{ htmlInput: { minLength: 8 } }}
               />
 
-              <AlertError hasSessionError={props.hasSessionError} anotherError={state.error} />
+              <AlertError
+                hasSessionError={props.hasSessionError}
+                anotherError={state.error}
+              />
 
               <Button
                 type="submit"
@@ -114,14 +117,16 @@ const CardSignUp = (props: CardSignUpProps ) => {
                 variant="contained"
                 fullWidth
               >
-                {
-                  state.loading ? (
-                    <Stack direction="row" spacing={1} alignItems="center">
-                      <CircularProgress size={16} color="inherit"/>
-                      <span>Please wait</span>
-                    </Stack>
-                  ) : (props.hasSessionError ? 'Retry session' : 'Create account')
-                }
+                {state.loading ? (
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <CircularProgress size={16} color="inherit" />
+                    <span>Please wait</span>
+                  </Stack>
+                ) : props.hasSessionError ? (
+                  "Retry session"
+                ) : (
+                  "Create account"
+                )}
               </Button>
             </Stack>
           </Box>

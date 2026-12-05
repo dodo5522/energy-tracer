@@ -1,13 +1,13 @@
-import { TanStackDevtools } from '@tanstack/react-devtools';
-import { HeadContent, Scripts } from '@tanstack/react-router';
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
-import { type ReactNode, useState } from 'react';
-import { AppBar }  from '#/components/molecules';
-import { Drawer }  from '#/components/organisms';
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { HeadContent, Scripts } from "@tanstack/react-router";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { type ReactNode, useState } from "react";
+import { AppBar } from "#/components/molecules";
+import { Drawer } from "#/components/organisms";
 import {
   TanStackQueryDevtools,
   TanStackQueryProvider,
-} from '#/integrations/tanstack-query';
+} from "#/integrations/tanstack-query";
 
 const RootDocument = ({ children }: { children: ReactNode }) => {
   const [isDrawerOpened, setIsDrawerOpened] = useState(false);
@@ -15,13 +15,11 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
   return (
     <html lang="en">
       <head>
-        <HeadContent/>
+        <HeadContent />
       </head>
       <body>
         <TanStackQueryProvider>
-          <AppBar
-            onClickToOpenMenu={() => setIsDrawerOpened(true)}
-          />
+          <AppBar onClickToOpenMenu={() => setIsDrawerOpened(true)} />
           <Drawer
             isOpened={isDrawerOpened}
             onClickToClose={() => setIsDrawerOpened(false)}
@@ -29,18 +27,18 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
           {children}
           <TanStackDevtools
             config={{
-              position: 'bottom-right',
+              position: "bottom-right",
             }}
             plugins={[
               {
-                name: 'Tanstack Router',
-                render: <TanStackRouterDevtoolsPanel/>,
+                name: "Tanstack Router",
+                render: <TanStackRouterDevtoolsPanel />,
               },
               TanStackQueryDevtools,
             ]}
           />
         </TanStackQueryProvider>
-        <Scripts/>
+        <Scripts />
       </body>
     </html>
   );
