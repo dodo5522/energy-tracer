@@ -45,13 +45,15 @@ const CardSignUp = (props: CardSignUpProps) => {
         name,
       });
       if (result.error) {
-        setState({ error: result.error.message || "Sign up failed" });
+        setState({
+          error: result.error.message || "サインアップに失敗しました。",
+        });
         return;
       }
 
       setState({});
-    } catch (_) {
-      setState({ error: "An unexpected error occurred" });
+    } catch {
+      setState({ error: "予期しないエラーが発生しました。" });
     } finally {
       setState((prev) => ({ ...prev, loading: false }));
     }

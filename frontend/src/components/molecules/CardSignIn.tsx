@@ -43,13 +43,13 @@ const CardSignIn = (props: CardSignInProps) => {
         password,
       });
       if (result.error) {
-        setState({ error: result.error.message || "Sign in failed" });
+        setState({ error: result.error.message || "ログインに失敗しました。" });
         return;
       }
 
       setState({});
-    } catch (_) {
-      setState({ error: "An unexpected error occurred" });
+    } catch {
+      setState({ error: "予期しないエラーが発生しました。" });
     } finally {
       setState((prev) => ({ ...prev, loading: false }));
     }

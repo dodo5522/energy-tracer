@@ -36,8 +36,8 @@ const HeaderUser = () => {
         }
       }
       await navigate({ to: "/login" });
-    } catch (_) {
-      setState({ error: "ログアウト処理に失敗しました。" });
+    } catch {
+      setState({ error: "予期しないエラーが発生しました。" });
     } finally {
       setState((prev) => ({ ...prev, isSigningOut: false }));
     }
