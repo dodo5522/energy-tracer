@@ -1,5 +1,6 @@
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
+import type { errorCode } from "#/types";
 import { auth } from "./operation.server";
 
 /**
@@ -16,11 +17,9 @@ export const authMiddleware = createMiddleware({ type: "function" }).server(
     const session = await auth.api.getSession({
       headers: getRequestHeaders(),
     });
-    if (!session) {
-      throw new Error("Unauthorized");
-    }
+    const error: errorCode = session?.user ? null : "UNAUTHORIZED";
     return next({
-      context: { session },
+      context: { session, error },
     });
   },
 );

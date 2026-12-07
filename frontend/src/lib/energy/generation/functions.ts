@@ -17,8 +17,11 @@ import { type Labels, labelsSchema } from "./types";
 export const getLabels = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
-    const session = context.session;
-    console.debug(`${session.user.email}'s session.`);
+    const { error, session } = context;
+    console.debug(`${session?.user.email}'s session ${error}.`);
 
-    return labelsSchema.parse(await get<Labels>("/generation/labels"));
+    return {
+      labels: labelsSchema.parse(await get<Labels>("/generation/labels")),
+      errorCode: error,
+    };
   });

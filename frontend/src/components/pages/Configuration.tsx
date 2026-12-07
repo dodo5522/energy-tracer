@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 import { AlertError, IconButton, Loading } from "#/components/atoms";
-import { getLabels } from "#/lib/energy/generation";
+import { getLabels } from "#/lib/energy/generation/functions";
 import { authClient } from "#/lib/auth/client";
 import type { LoginSearch } from "#/types";
 
@@ -20,6 +20,8 @@ const Configuration = ({ search }: ConfigurationProps) => {
     enabled: !session.isPending && !!user,
   });
   const isRefreshing = labelData.isFetching || session.isRefetching;
+  const hasError =
+    !!session.error || (!!labelData.error && !!labelData.data?.errorCode);
 
   if (session.isPending) {
     return <Loading />;
@@ -96,12 +98,12 @@ const Configuration = ({ search }: ConfigurationProps) => {
 
         <AlertError
           hasSessionError={!!session.error}
-          anotherError={labelData.error?.message}
+          anotherError={labelData.error?.message ?? labelData.data?.errorCode}
         />
 
-        {!session.error && !labelData.error ? (
+        {!hasError ? (
           <List sx={{ p: 0 }}>
-            {labelData.data?.map((label) => (
+            {labelData.data?.labels.map((label) => (
               <ListItem
                 key={label.label}
                 sx={{

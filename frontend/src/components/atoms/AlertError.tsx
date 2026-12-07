@@ -2,7 +2,7 @@ import { Alert, Stack } from "@mui/material";
 
 interface AlertErrorProps {
   hasSessionError?: boolean;
-  anotherError?: string;
+  anotherError?: string | null;
 }
 
 const AlertError = (props: AlertErrorProps) => {
