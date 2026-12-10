@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Box, List, ListItem, Paper, Stack, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "@tanstack/react-router";
@@ -14,21 +15,29 @@ interface ConfigurationProps {
 const Configuration = ({ search }: ConfigurationProps) => {
   const session = authClient.useSession();
   const user = session.data?.user;
-  const labelData = useQuery({
+  const queried = useQuery({
     queryKey: ["labels"],
     queryFn: getLabels,
     enabled: !session.isPending && !!user,
   });
-  const isRefreshing = labelData.isFetching || session.isRefetching;
-  const hasError =
-    !!session.error || (!!labelData.error && !!labelData.data?.errorCode);
+  const isRefreshing = queried.isFetching || session.isRefetching;
+  const isUnauthorized = queried.data?.error === "UNAUTHORIZED";
+  const hasError = !!session.error || !!queried.error || !!queried.data?.error;
 
-  if (session.isPending) {
+  useEffect(() => {
+    if (isUnauthorized && queried.dataUpdatedAt > 0) {
+      // キャッシュされたユーザー情報でログイン画面から戻されないよう、再確認する。
+      // 再取得でも認証失敗した場合に再確認できるよう、データの更新時刻にも反応する。
+      void session.refetch();
+    }
+  }, [isUnauthorized, queried.dataUpdatedAt, session.refetch]);
+
+  if (session.isPending || (isUnauthorized && session.isRefetching)) {
     return <Loading />;
   } else if (!session.error) {
     if (!user) {
       return <Navigate to="/login" search={search} replace />;
-    } else if (labelData.isPending) {
+    } else if (queried.isPending) {
       return <Loading />;
     }
   }
@@ -82,7 +91,7 @@ const Configuration = ({ search }: ConfigurationProps) => {
               if (session.error) {
                 await session.refetch();
               } else {
-                void labelData.refetch();
+                void queried.refetch();
               }
             }}
             // refer to: https://mui.com/material-ui/customization/how-to-customize/#state-classes
@@ -98,12 +107,19 @@ const Configuration = ({ search }: ConfigurationProps) => {
 
         <AlertError
           hasSessionError={!!session.error}
-          anotherError={labelData.error?.message ?? labelData.data?.errorCode}
+          anotherError={
+            queried.error?.message ??
+            (isUnauthorized
+              ? session.error
+                ? undefined
+                : "認証が必要なため一覧を取得できませんでした。再取得してください。"
+              : queried.data?.error)
+          }
         />
 
         {!hasError ? (
           <List sx={{ p: 0 }}>
-            {labelData.data?.labels.map((label) => (
+            {queried.data?.labels.map((label) => (
               <ListItem
                 key={label.label}
                 sx={{
