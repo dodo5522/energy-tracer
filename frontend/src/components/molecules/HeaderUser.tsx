@@ -1,26 +1,34 @@
-import { useState } from "react";
-import { Button, IconButton, Stack, Tooltip } from "@mui/material";
-import { Error as IconError } from "@mui/icons-material";
-import { useNavigate } from "@tanstack/react-router";
-import { authClient } from "#/lib/auth/client";
-import { Avatar } from "#/components/atoms";
+import IconError from '@mui/icons-material/Error';
+import { Button, IconButton, Stack, Tooltip } from '@mui/material';
+import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { useState } from 'react';
+import { Avatar } from '#/components/atoms';
+import { authClient } from '#/lib/auth/client';
+import { resolveProtectedPath } from '#/lib/auth/protected-pages';
 
 interface HeaderUserState {
   isSigningOut?: boolean;
   error?: string;
 }
 
-const HeaderUser = () => {
+interface HeaderUserProps {
+  onSignedOut: () => void;
+}
+
+const HeaderUser = ({ onSignedOut }: HeaderUserProps) => {
   const [state, setState] = useState<HeaderUserState>({});
   const navigate = useNavigate();
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const session = authClient.useSession();
   const user = session.data?.user;
   const hasError = session.error || state.error;
   const buttonLabel = user
     ? state.error
-      ? "Retry sign out"
-      : "Sign out"
-    : "Sign in";
+      ? 'Retry sign out'
+      : 'Sign out'
+    : 'Sign in';
 
   const handleSignInOut = async () => {
     try {
@@ -29,13 +37,18 @@ const HeaderUser = () => {
       if (user) {
         const { data } = await authClient.signOut();
         if (!data?.success) {
-          setState({ error: "ログアウト処理に失敗しました。" });
+          setState({ error: 'ログアウト処理に失敗しました。' });
           return;
         }
+        onSignedOut();
       }
-      await navigate({ to: "/login" });
+      await navigate({
+        to: '/login',
+        search: { redirect: resolveProtectedPath(pathname) },
+        replace: true,
+      });
     } catch {
-      setState({ error: "予期しないエラーが発生しました。" });
+      setState({ error: '予期しないエラーが発生しました。' });
     } finally {
       setState((prev) => ({ ...prev, isSigningOut: false }));
     }
@@ -46,8 +59,8 @@ const HeaderUser = () => {
       direction="row"
       spacing={1}
       sx={{
-        justifyContent: "space-between",
-        alignItems: "center",
+        justifyContent: 'space-between',
+        alignItems: 'center',
       }}
     >
       <Avatar
@@ -60,12 +73,12 @@ const HeaderUser = () => {
           direction="row"
           spacing={1}
           sx={{
-            alignItems: "center",
+            alignItems: 'center',
           }}
         >
           {hasError && (
             <Tooltip
-              title={state.error ?? "セッション情報を取得できませんでした"}
+              title={state.error ?? 'セッション情報を取得できませんでした'}
               placement="top"
               arrow
               describeChild
@@ -81,9 +94,9 @@ const HeaderUser = () => {
             size="small"
             onClick={handleSignInOut}
             sx={{
-              color: "common.white",
-              borderColor: "grey.600",
-              "&:hover": { borderColor: "grey.500", bgcolor: "grey.800" },
+              color: 'common.white',
+              borderColor: 'grey.600',
+              '&:hover': { borderColor: 'grey.500', bgcolor: 'grey.800' },
             }}
           >
             {buttonLabel}

@@ -1,18 +1,18 @@
 import {
   Box,
   Divider,
-  Drawer as MuiDrawer,
   IconButton,
   List,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Drawer as MuiDrawer,
   Typography,
-} from "@mui/material";
-import { useNavigate } from "@tanstack/react-router";
-import { ChartLine, Settings, X } from "lucide-react";
-import { authClient } from "#/lib/auth/client";
-import { HeaderUser } from "#/components/molecules";
+} from '@mui/material';
+import { useNavigate } from '@tanstack/react-router';
+import { ChartLine, Settings, X } from 'lucide-react';
+import { HeaderUser } from '#/components/molecules';
+import { authClient } from '#/lib/auth/client';
 
 interface DrawerProps {
   isOpened: boolean;
@@ -41,10 +41,10 @@ const Drawer = (props: DrawerProps) => {
         paper: {
           sx: {
             width: 250,
-            bgcolor: "grey.900",
-            color: "common.white",
-            display: "flex",
-            flexDirection: "column",
+            bgcolor: 'grey.900',
+            color: 'common.white',
+            display: 'flex',
+            flexDirection: 'column',
           },
         },
       }}
@@ -53,11 +53,11 @@ const Drawer = (props: DrawerProps) => {
         sx={{
           px: 2,
           py: 1.5,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
           borderBottom: 1,
-          borderColor: "grey.700",
+          borderColor: 'grey.700',
         }}
       >
         <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>
@@ -67,7 +67,7 @@ const Drawer = (props: DrawerProps) => {
           size="large"
           onClick={() => props.onClickToClose()}
           aria-label="Close menu"
-          sx={{ color: "inherit" }}
+          sx={{ color: 'inherit' }}
         >
           <X size={24} />
         </IconButton>
@@ -75,29 +75,29 @@ const Drawer = (props: DrawerProps) => {
 
       <List sx={{ px: 1, py: 1 }}>
         <ListItemButton
-          onClick={() => handleNavigate("/")}
+          onClick={() => handleNavigate('/')}
           sx={{ borderRadius: 1, mb: 0.5 }}
         >
-          <ListItemIcon sx={{ color: "inherit", minWidth: 36 }}>
+          <ListItemIcon sx={{ color: 'inherit', minWidth: 36 }}>
             <ChartLine size={20} />
           </ListItemIcon>
           <ListItemText primary="Home" />
         </ListItemButton>
 
         <ListItemButton
-          onClick={() => handleNavigate("/config")}
+          onClick={() => handleNavigate('/config')}
           sx={{ borderRadius: 1, mb: 0.5 }}
         >
-          <ListItemIcon sx={{ color: "inherit", minWidth: 36 }}>
+          <ListItemIcon sx={{ color: 'inherit', minWidth: 36 }}>
             <Settings size={20} />
           </ListItemIcon>
           <ListItemText primary="Configuration" />
         </ListItemButton>
       </List>
 
-      <Divider sx={{ borderColor: "grey.700", mt: "auto" }} />
+      <Divider sx={{ borderColor: 'grey.700', mt: 'auto' }} />
       <Box sx={{ p: 2 }}>
-        <HeaderUser />
+        <HeaderUser onSignedOut={props.onClickToClose} />
       </Box>
     </MuiDrawer>
   );
