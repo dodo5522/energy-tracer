@@ -5,6 +5,6 @@
   "workspaceFolder": "/work",
   "remoteUser": "root",
   "features": {},
-  "postCreateCommand": "",
-  "postStartCommand": "mise install --system"
+  "postCreateCommand": "echo",
+  "postStartCommand": "echo",
 }
