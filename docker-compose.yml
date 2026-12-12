@@ -1,4 +1,19 @@
 services:
+  db-nosql:
+    container_name: energy-tracer-nosql-db
+    image: amazon/dynamodb-local:latest
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./tmp/no-sql:/data
+    command:
+      - "-jar"
+      - "DynamoDBLocal.jar"
+      - "-dbPath"
+      - "/data"
+      - "-port"
+      - "8001"
+
   db:
     container_name: energy-tracer-db
     image: postgres:18-trixie
