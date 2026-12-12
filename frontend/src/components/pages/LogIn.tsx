@@ -1,43 +1,48 @@
-import {Box} from '@mui/material';
-import {Navigate} from '@tanstack/react-router';
-import {useState} from 'react';
-import {Loading} from '#/components/atoms';
-import {CardSignIn, CardSignUp} from '#/components/molecules';
-import {authClient} from '#/lib/auth/client';
+import { Box } from '@mui/material';
+import { Navigate } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { Loading } from '#/components/atoms';
+import { CardSignIn, CardSignUp } from '#/components/molecules';
+import { authClient } from '#/lib/auth/client';
 
 interface LogInProps {
   redirectTo: string;
 }
 
-const LogIn = ({redirectTo}: LogInProps) => {
-  const {
-    data: session,
-    error,
-    isPending,
-    refetch,
-  } = authClient.useSession();
+const LogIn = ({ redirectTo }: LogInProps) => {
+  const session = authClient.useSession();
+  const user = session.data?.user;
   const [isSignUp, setIsSignUp] = useState(false);
 
-  if (isPending) {
-    return <Loading/>;
-  } else if (session?.user) {
-    return <Navigate to={redirectTo} replace/>;
+  const { refetch } = session;
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
+
+  useEffect(() => {
+    // ルートガードのリダイレクト直後にも、ブラウザには以前のユーザー情報が残りうる。
+    void refetch().finally(() => setIsCheckingSession(false));
+  }, [refetch]);
+
+  if (isCheckingSession || session.isPending) {
+    return <Loading />;
+  } else if (user && !session.error && !session.isRefetching) {
+    return <Navigate to={redirectTo} replace />;
   }
 
   return (
-    <Box sx={{display: 'flex', justifyContent: 'center', py: 10, px: 2}}>
-      {isSignUp
-        ? <CardSignUp
+    <Box sx={{ display: 'flex', justifyContent: 'center', py: 10, px: 2 }}>
+      {isSignUp ? (
+        <CardSignUp
           onClickIntoSignIn={() => setIsSignUp(false)}
-          onRetrySession={() => refetch()}
-          hasSessionError={ !!error }
+          onRetrySession={() => session.refetch()}
+          hasSessionError={!!session.error}
         />
-        : <CardSignIn
+      ) : (
+        <CardSignIn
           onClickIntoSignUp={() => setIsSignUp(true)}
-          onRetrySession={() => refetch()}
-          hasSessionError={ !!error }
+          onRetrySession={() => session.refetch()}
+          hasSessionError={!!session.error}
         />
-      }
+      )}
     </Box>
   );
 };

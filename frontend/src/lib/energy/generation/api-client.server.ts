@@ -1,4 +1,4 @@
-import { env } from '#/env';
+import { env } from "#/env";
 
 const DEFAULT_TIMEOUT_MS = 5_000;
 
@@ -15,20 +15,23 @@ const DEFAULT_TIMEOUT_MS = 5_000;
  * @throws 接続先が未設定、URL またはタイムアウト値が不正、タイムアウト、通信失敗、
  * HTTP エラー、または JSON の解析に失敗した場合。
  */
-export const get = async <R>(path: string, timeout: number = DEFAULT_TIMEOUT_MS): Promise<R> => {
+export const get = async <R>(
+  path: string,
+  timeout: number = DEFAULT_TIMEOUT_MS,
+): Promise<R> => {
   const urlBase = env.ENERGY_URL_BASE;
   if (!urlBase) {
-    throw new Error('ENERGY_URL_BASE is not set');
+    throw new Error("ENERGY_URL_BASE is not set");
   }
 
   const url = new URL(path, urlBase);
   const res = await fetch(url.href, {
-    method: 'GET',
+    method: "GET",
     signal: AbortSignal.timeout(timeout),
   });
   if (!res.ok) {
-    throw new Error('Failed to fetch');
+    throw new Error("Failed to fetch");
   }
 
   return (await res.json()) as R;
-}
+};

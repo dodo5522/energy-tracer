@@ -1,3 +1,5 @@
-export type LoginSearch = {
+type LoginSearch = {
   redirect?: string;
 };
+
+export type { LoginSearch };

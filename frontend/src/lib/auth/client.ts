@@ -1,4 +1,4 @@
-import { createAuthClient } from 'better-auth/react';
+import { createAuthClient } from "better-auth/react";
 
 /**
  * React コンポーネントから認証 API を利用するための Better Auth クライアント。

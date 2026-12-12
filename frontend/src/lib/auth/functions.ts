@@ -1,18 +1,14 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getRequestHeaders } from '@tanstack/react-start/server';
-import { auth } from './operation.server'
+import { auth } from './operation.server';
 
 /**
- * リクエストの Cookie をサーバー側で検証し、有効なセッションを取得する。
- *
- * ルートの beforeLoad などから呼び出し、ログイン状態の確認に使用する。
- * この関数はクライアントからも呼び出せるが、セッションの検証はサーバー側で行う。
- * authMiddleware と異なり、未ログインを理由に例外を投げず、呼び出し元で表示や遷移を判断できる。
- *
- * @returns 有効なセッションとユーザー情報。未ログインまたはセッション失効時は null。
+ * リクエストの Cookie から、ページに入るための有効なセッションがあるか確認する。
+ * ブラウザには判定結果のみを返し、通信・DB 障害は呼び出し元へ伝える。
  */
-export const getSession = createServerFn({ method: 'GET' }).handler(
+export const hasSession = createServerFn({ method: 'GET' }).handler(
   async () => {
-    return auth.api.getSession({ headers: getRequestHeaders() });
-  }
+    const session = await auth.api.getSession({ headers: getRequestHeaders() });
+    return !!session?.user;
+  },
 );
