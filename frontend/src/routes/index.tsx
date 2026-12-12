@@ -1,19 +1,9 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { RouteError, Top } from "#/components/pages";
-import { getSession } from "#/lib/auth/functions";
+import { createFileRoute } from '@tanstack/react-router';
+import { RouteError, Top } from '#/components/pages';
+import { requireProtectedSession } from '#/lib/auth/protected-pages';
 
-export const Route = createFileRoute("/")({
-  beforeLoad: async () => {
-    const session = await getSession();
-    if (!session) {
-      throw redirect({
-        to: "/login",
-        search: {
-          redirect: "/",
-        },
-      });
-    }
-  },
+export const Route = createFileRoute('/')({
+  beforeLoad: () => requireProtectedSession('/'),
   component: () => <Top search={{ redirect: Route.fullPath }} />,
   errorComponent: () => <RouteError />,
 });
