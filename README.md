@@ -61,6 +61,8 @@ pnpm install
 pnpm dev
 ```
 
+[保護ページとセッション終了の確認手順](docs/protected-pages-verification.md)で、画面遷移とサーバー関数の応答を確認できます。
+
 ### 3. ローカルでバックエンドのみ起動
 
 DB を先に起動したうえで実行します。
