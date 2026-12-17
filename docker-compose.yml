@@ -50,6 +50,7 @@ services:
       - ./backend/.env
     volumes:
       - ./:/work
+      - ./.devcontainer/.gitconfig:/root/.gitconfig:ro
       - codex:/root/.codex
     working_dir: /work
 
