@@ -5,7 +5,9 @@ USER root
 RUN --mount=type=cache,target=/var/lib/apt/lists/ \
     --mount=type=cache,target=/var/cache/apt/ \
     apt-get update \
-    && apt-get install -y --no-install-recommends gh
+    && apt-get install -y --no-install-recommends \
+      vim \
+      gh
 
 ENV PATH="/root/.cargo/bin:${PATH}"
 RUN cargo install cargo-watch
