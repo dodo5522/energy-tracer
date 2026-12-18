@@ -3,7 +3,7 @@ repos:
     hooks:
       - id: cargo-fmt
         name: cargo fmt
-        entry: cd backend && cargo fmt --all
+        entry: cargo fmt --manifest-path backend/Cargo.toml --all
         language: system
-        types: [ rust ]
+        types: [rust]
         pass_filenames: false
