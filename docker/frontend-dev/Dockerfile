@@ -1,4 +1,4 @@
-FROM base-dev:latest
+FROM base-dev
 WORKDIR /work
 USER root
 

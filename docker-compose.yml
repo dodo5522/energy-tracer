@@ -1,4 +1,10 @@
 services:
+  # backend と frontend の共通ビルドベース。詳細はこの行のコミットメッセージを参照（git blame）。
+  base-dev:
+    build:
+      context: .
+      dockerfile: ./docker/base-dev/Dockerfile
+
   db-nosql:
     container_name: energy-tracer-nosql-db
     image: amazon/dynamodb-local:latest
@@ -41,6 +47,8 @@ services:
     build:
       context: .
       dockerfile: ./docker/backend-dev/Dockerfile
+      additional_contexts:
+        base-dev: service:base-dev
     depends_on:
       db:
         condition: service_healthy
@@ -59,6 +67,8 @@ services:
     build:
       context: .
       dockerfile: ./docker/frontend-dev/Dockerfile
+      additional_contexts:
+        base-dev: service:base-dev
     depends_on:
       db:
         condition: service_healthy
