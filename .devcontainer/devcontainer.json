@@ -5,6 +5,7 @@
   "workspaceFolder": "/work",
   "remoteUser": "root",
   "features": {},
+  "initializeCommand": "docker compose build base-dev",
   "postCreateCommand": "mkdir -p ~/.codex && cp --update=none .devcontainer/codex/config.toml ~/.codex/config.toml",
   "postStartCommand": "echo"
 }

@@ -1,6 +1,7 @@
 services:
   # backend と frontend の共通ビルドベース。詳細はこの行のコミットメッセージを参照（git blame）。
   base-dev:
+    image: base-dev:latest
     build:
       context: .
       dockerfile: ./docker/base-dev/Dockerfile
