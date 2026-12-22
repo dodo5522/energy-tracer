@@ -5,6 +5,8 @@ edition.workspace = true
 
 [dependencies]
 async-trait.workspace = true
+aws-config.workspace = true
+aws-sdk-dynamodb.workspace = true
 chrono.workspace = true
 sea-orm.workspace = true
 layer-domain.workspace = true
@@ -13,3 +15,4 @@ layer-use-case.workspace = true
 [dev-dependencies]
 mockall.workspace = true
 rstest.workspace = true
+tokio.workspace = true

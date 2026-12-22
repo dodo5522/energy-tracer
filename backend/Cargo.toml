@@ -24,7 +24,14 @@ layer-infra = { path = "./crates/infra" }
 layer-use-case = { path = "./crates/use-case" }
 layer-presentation = { path = "./crates/presentation" }
 mockall = "0.15"
-polars = { version = "0.55", features = ["lazy"] }
+polars = { version = "0.55", features = [
+  "lazy",
+  "parquet",
+  "dtype-datetime",
+  "temporal",
+  "dynamic_group_by",
+  "fmt",
+] }
 rstest = "0.26"
 sea-orm = { version = "2.0", features = [
   "sqlx-postgres",
