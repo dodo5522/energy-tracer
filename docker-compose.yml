@@ -59,9 +59,10 @@ services:
       - ./backend/.env
     volumes:
       - ./:/work
-      - ./.devcontainer/.gitconfig:/root/.gitconfig:ro
+      - ./.devcontainer/config/.gitconfig:/root/.gitconfig:ro
       - codex:/root/.codex
     working_dir: /work
+    command: sleep INFINITY
 
   frontend:
     container_name: energy-tracer-fe
