@@ -11,8 +11,17 @@ chrono.workspace = true
 sea-orm.workspace = true
 layer-domain.workspace = true
 layer-use-case.workspace = true
+tokio = { workspace = true, optional = true }
 
 [dev-dependencies]
 mockall.workspace = true
 rstest.workspace = true
 tokio.workspace = true
+
+[features]
+setup = ["dep:tokio"]
+
+[[bin]]
+name = "setup"
+path = "src/bin/setup_dynamodb.rs"
+required-features = ["setup"]

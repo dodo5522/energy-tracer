@@ -5,6 +5,7 @@ use crate::errors::InfraError;
 pub struct DynamoDbEnvConnector {
     pub url: String,
     pub port: u16,
+    pub region: Option<String>,
 }
 
 impl EnvReader for DynamoDbEnvConnector {}
@@ -13,6 +14,7 @@ impl DynamoDbEnvConnector {
         Ok(Self {
             url: Self::read_env("DB_NOSQL_URL")?,
             port: Self::read_env("DB_NOSQL_PORT")?,
+            region: Self::read_optional_env("REGION")?,
         })
     }
 }

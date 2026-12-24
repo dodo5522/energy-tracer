@@ -1,3 +1,4 @@
+use crate::DynamoDbEnvConnector;
 use aws_sdk_dynamodb::Client;
 
 #[derive(Debug, Clone)]
@@ -7,11 +8,10 @@ pub struct DynamoDbConnector {
 }
 
 impl DynamoDbConnector {
-    pub fn new(url: String, port: u16, region: Option<String>) -> Self {
-        let default_region = "ap-northeast-1".to_string();
+    pub fn new(env: DynamoDbEnvConnector) -> Self {
         Self {
-            endpoint: format!("{}:{}", url, port),
-            region: region.unwrap_or_else(|| default_region),
+            endpoint: format!("{}:{}", env.url, env.port),
+            region: env.region.unwrap_or_else(|| "ap-northeast-1".to_string()),
         }
     }
 
