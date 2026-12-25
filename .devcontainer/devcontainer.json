@@ -3,7 +3,7 @@
   "dockerComposeFile": "../docker-compose.yml",
   "service": "backend",
   "workspaceFolder": "/work",
-  "remoteUser": "root",
+  "remoteUser": "ubuntu",
   "features": {},
   "initializeCommand": ".devcontainer/hooks/initializeCommand.sh",
   "postCreateCommand": ".devcontainer/hooks/postCreateCommand.sh",

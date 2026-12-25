@@ -6,10 +6,12 @@ RUN --mount=type=cache,target=/var/lib/apt/lists/ \
     --mount=type=cache,target=/var/cache/apt/ \
     apt-get update \
     && apt-get install -y --no-install-recommends \
-      vim \
-      gh
+    vim \
+    gh
+COPY .devcontainer/config/codex/config.toml /etc/codex/config.toml
 
-ENV PATH="/root/.cargo/bin:${PATH}"
+USER ubuntu
 RUN cargo install cargo-watch
-COPY --chmod=755 ./backend/watch.sh /work/backend/watch.sh
+COPY --chown=ubuntu:ubuntu --chmod=755 ./backend/watch.sh /work/backend/watch.sh
+
 CMD ["/work/backend/watch.sh"]
