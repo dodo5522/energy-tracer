@@ -11,13 +11,13 @@ services:
     image: amazon/dynamodb-local:latest
     ports:
       - "8001:8001"
-    volumes:
-      - ./tmp/no-sql:/data
+    # volumes:
+    #   - ./tmp/no-sql:/data
     command:
       - "-jar"
       - "DynamoDBLocal.jar"
-      - "-dbPath"
-      - "/data"
+      # - "-dbPath"
+      # - "/data"
       - "-port"
       - "8001"
 
@@ -45,6 +45,7 @@ services:
 
   backend:
     container_name: energy-tracer-be
+    user: ubuntu
     build:
       context: .
       dockerfile: ./docker/backend-dev/Dockerfile
@@ -59,13 +60,14 @@ services:
       - ./backend/.env
     volumes:
       - ./:/work
-      - ./.devcontainer/config/.gitconfig:/root/.gitconfig:ro
-      - codex:/root/.codex
+      - ./.devcontainer/config/.gitconfig:/home/ubuntu/.gitconfig:ro
+      - codex:/home/ubuntu/.codex
     working_dir: /work
     command: sleep INFINITY
 
   frontend:
     container_name: energy-tracer-fe
+    user: ubuntu
     build:
       context: .
       dockerfile: ./docker/frontend-dev/Dockerfile
