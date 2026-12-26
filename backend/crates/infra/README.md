@@ -66,6 +66,6 @@ erDiagram
     UNITS ||..o{ MEASUREMENTS : "unit_id で参照"
 ```
 
-- `AllowedUnits` と `Measurements` の `series_key` は `{equipment_id}#{system_id}#{label_id}`。DynamoDB と PostgreSQL の間の線は、アプリが ID でたどる論理的な参照を表す。
+- `AllowedUnits` と `Measurements` の `series_key` は `EQ={equipment_id}#SYS={system_id}#LBL={label_id}`。DynamoDB と PostgreSQL の間の線は、アプリが ID でたどる論理的な参照を表す。
 - `ApiTokens` の PK はトークン文字列の SHA-256 ハッシュ。元のトークンは発行時に一度だけ渡し、バックエンドには永続化しない。投稿時はハッシュで照合し、有効期限と失効状態を確認して設備 ID を特定する。
 - `AllowedUnits` で系列の存在と投稿された `unit_id` を確認する。検証に通った値と `unit_id` は換算せずに `Measurements` へ保存する。グラフでは単位 ID が異なる点を別の線として表示する。
