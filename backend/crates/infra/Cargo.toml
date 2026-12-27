@@ -9,6 +9,8 @@ aws-config.workspace = true
 aws-sdk-dynamodb.workspace = true
 chrono.workspace = true
 sea-orm.workspace = true
+serde.workspace = true
+serde_dynamo.workspace = true
 layer-domain.workspace = true
 layer-use-case.workspace = true
 tokio = { workspace = true, optional = true }

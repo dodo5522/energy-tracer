@@ -3,7 +3,7 @@ use crate::interface::{
     GenerationError, MeasurementRepositoryTrait, UnitOfWorkFactoryTrait, UnitOfWorkTrait,
 };
 use chrono::{DateTime, Utc};
-use layer_domain::entity::MeasurementEntity;
+use layer_domain::entity::{MeasurementEntity, MeasurementFetchingOptionEntity};
 use std::marker::PhantomData;
 
 pub struct FetchMeasurementsUseCase<
@@ -48,20 +48,16 @@ impl<
     /// # Arguments
     /// * `from` - 取得開始日時
     /// * `to` - 取得開始日時
-    /// * `system` - 取得対象サブシステム
-    /// * `labels` - 取得対象ラベル（オプション）
+    /// * `option` - 取得対象オプション
     /// # Returns
     /// * `Result<Option<MeasurementEntity>, GenerationError>` - 取得した発電状況
     pub async fn fetch(
         self,
         from: DateTime<Utc>,
         to: DateTime<Utc>,
-        system: Option<String>,
-        labels: Option<Vec<String>>,
+        option: Option<MeasurementFetchingOptionEntity>,
     ) -> Result<Vec<MeasurementEntity>, GenerationError> {
         let uow = self.factory.begin().await.map_err(Self::map_db_err)?;
-        self.repo
-            .fetch(uow.ref_tx(), from, to, system, labels)
-            .await
+        self.repo.fetch(uow.ref_tx(), from, to, option).await
     }
 }

@@ -11,7 +11,7 @@ use crate::{
     },
 };
 use chrono::{DateTime, Utc};
-use layer_domain::entity::MeasurementEntity;
+use layer_domain::entity::{MeasurementEntity, MeasurementFetchingOptionEntity};
 use layer_use_case::interface::{GenerationError, MeasurementRepositoryTrait};
 use sea_orm::{ActiveValue, Condition, DatabaseTransaction};
 use sea_orm::{ColumnTrait, EntityTrait, QueryFilter, QuerySelect};
@@ -129,8 +129,7 @@ impl MeasurementRepositoryTrait<DatabaseTransaction> for MeasurementRepository {
         tx: &DatabaseTransaction,
         from: DateTime<Utc>,
         to: DateTime<Utc>,
-        system: Option<String>,
-        labels: Option<Vec<String>>,
+        option: Option<MeasurementFetchingOptionEntity>,
     ) -> Result<Vec<MeasurementEntity>, GenerationError> {
         let mut statement = MeasurementViewDbEntity::find().filter(
             Condition::all()
@@ -138,11 +137,11 @@ impl MeasurementRepositoryTrait<DatabaseTransaction> for MeasurementRepository {
                 .add(MeasurementViewDbColumn::MeasuredAt.lte(to)),
         );
 
-        if let Some(system) = system {
-            statement = statement.filter(MeasurementViewDbColumn::System.eq(system));
-        }
-        if let Some(labels) = labels {
-            statement = statement.filter(MeasurementViewDbColumn::Label.is_in(labels));
+        if let Some(o) = option {
+            statement = statement.filter(MeasurementViewDbColumn::System.eq(o.system));
+            if o.labels.len() > 0 {
+                statement = statement.filter(MeasurementViewDbColumn::Label.is_in(o.labels));
+            }
         }
 
         let measurements = statement

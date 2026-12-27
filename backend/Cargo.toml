@@ -44,7 +44,7 @@ sea-orm-migration = { version = "2.0", features = [
   "sqlx-postgres",
 ] }
 serde = { version = "1.0", features = ["derive"] }
-serde_dynamo = "4.3.0"
+serde_dynamo = { version = "4.3.0", features = ["aws-sdk-dynamodb+1"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 tower = { version = "0.5", features = ["util"] }
 tower-http = "0.6"

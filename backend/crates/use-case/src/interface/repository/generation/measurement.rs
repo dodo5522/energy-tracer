@@ -1,10 +1,15 @@
 use super::errors::GenerationError;
 use chrono::{DateTime, Utc};
-use layer_domain::entity::MeasurementEntity;
+use layer_domain::entity::{MeasurementEntity, MeasurementFetchingOptionEntity};
 
 /// 発電状況を記録するためのリポジトリインターフェース
 #[async_trait::async_trait]
-pub trait MeasurementRepositoryTrait<Tx> {
+pub trait MeasurementRepositoryTrait<
+    Tx,
+    DataBodyEntity = MeasurementEntity,
+    FetchingOptionEntity = MeasurementFetchingOptionEntity,
+>
+{
     /// 発電状況を記録する
     ///
     /// # Arguments
@@ -12,11 +17,7 @@ pub trait MeasurementRepositoryTrait<Tx> {
     /// * `measurements` - 新規登録する発電状況
     /// # Returns
     /// * `Result<(), GenerationRepositoryError>` - 成功時は空タプルを返し、失敗時はエラーを返す
-    async fn add(
-        &self,
-        tx: &Tx,
-        measurements: Vec<MeasurementEntity>,
-    ) -> Result<(), GenerationError>;
+    async fn add(&self, tx: &Tx, measurements: Vec<DataBodyEntity>) -> Result<(), GenerationError>;
 
     /// 発電状況を取得する
     ///
@@ -24,8 +25,7 @@ pub trait MeasurementRepositoryTrait<Tx> {
     /// * `tx` - データベーストランザクション
     /// * `from` - 取得開始日時
     /// * `to` - 取得開始日時
-    /// * `system` - 取得対象サブシステム（オプション）
-    /// * `labels` - 取得対象ラベル（オプション）
+    /// * `option` - 取得対象オプション設定
     /// # Returns
     /// * `Result<Vec<HistoryEntity>, GenerationRepositoryError>` - 成功時は発電状況のエンティティを返し、失敗時はエラーを返す
     async fn fetch(
@@ -33,9 +33,8 @@ pub trait MeasurementRepositoryTrait<Tx> {
         tx: &Tx,
         from: DateTime<Utc>,
         to: DateTime<Utc>,
-        system: Option<String>,
-        labels: Option<Vec<String>>,
-    ) -> Result<Vec<MeasurementEntity>, GenerationError>;
+        option: Option<FetchingOptionEntity>,
+    ) -> Result<Vec<DataBodyEntity>, GenerationError>;
 
     /// 発電状況を削除する
     ///
