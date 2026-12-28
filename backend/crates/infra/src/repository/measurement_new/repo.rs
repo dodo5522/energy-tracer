@@ -1,4 +1,4 @@
-use super::item_measurement::MeasurementItem;
+use super::{item_measurement::MeasurementItem, series_key::SeriesKey};
 use aws_sdk_dynamodb::{Client, types::AttributeValue};
 use chrono::{DateTime, SecondsFormat, Utc};
 use layer_domain::entity::{NewMeasurementEntity, NewMeasurementFetchingOptionEntity};
@@ -23,16 +23,13 @@ impl MeasurementRepositoryTrait<Client, NewMeasurementEntity, NewMeasurementFetc
         measurements: Vec<NewMeasurementEntity>,
     ) -> Result<(), GenerationError> {
         for m in measurements {
-            let key = format!(
-                "EQ={}#SYS={}#LBL={}",
-                m.equipment_id, m.system_id, m.label_id
-            );
+            let key = SeriesKey::new(m.equipment_id, m.system_id, m.label_id);
             let measured_at = m.measured_at.to_rfc3339_opts(SecondsFormat::Millis, true);
 
             client
                 .put_item()
                 .table_name(MEASUREMENTS_TABLE)
-                .item(SERIES_KEY, AttributeValue::S(key))
+                .item(SERIES_KEY, AttributeValue::S(key.to_string()))
                 .item(MEASURED_AT, AttributeValue::S(measured_at))
                 .item(VALUE, AttributeValue::N(m.value.to_string()))
                 .item(UNIT_ID, AttributeValue::N(m.unit_id.to_string()))
@@ -52,10 +49,7 @@ impl MeasurementRepositoryTrait<Client, NewMeasurementEntity, NewMeasurementFetc
         option: Option<NewMeasurementFetchingOptionEntity>,
     ) -> Result<Vec<NewMeasurementEntity>, GenerationError> {
         if let Some(o) = option {
-            let key = format!(
-                "EQ={}#SYS={}#LBL={}",
-                o.equipment_id, o.system_id, o.label_id
-            );
+            let key = SeriesKey::new(o.equipment_id, o.system_id, o.label_id);
             let from = from.to_rfc3339_opts(SecondsFormat::Millis, true);
             let to = to.to_rfc3339_opts(SecondsFormat::Millis, true);
             let measurements = client
@@ -63,7 +57,7 @@ impl MeasurementRepositoryTrait<Client, NewMeasurementEntity, NewMeasurementFetc
                 .table_name(MEASUREMENTS_TABLE)
                 .key_condition_expression("#pk = :pk AND #sk BETWEEN :from AND :to")
                 .expression_attribute_names("#pk", SERIES_KEY)
-                .expression_attribute_values(":pk", AttributeValue::S(key))
+                .expression_attribute_values(":pk", AttributeValue::S(key.to_string()))
                 .expression_attribute_names("#sk", MEASURED_AT)
                 .expression_attribute_values(":from", AttributeValue::S(from))
                 .expression_attribute_values(":to", AttributeValue::S(to))
